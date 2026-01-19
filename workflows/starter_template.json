@@ -1,0 +1,90 @@
+{
+  "name": "Email Classification Starter",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "1",
+      "name": "Manual Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        250,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "filePath": "/data/sample_emails.json",
+        "options": {}
+      },
+      "id": "2",
+      "name": "Read Email Data",
+      "type": "n8n-nodes-base.readBinaryFile",
+      "typeVersion": 1,
+      "position": [
+        450,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// Parse JSON file and convert to array of items\nconst jsonData = JSON.parse(items[0].binary.data.toString());\n\n// Return each email as a separate item\nreturn jsonData.map(email => ({\n  json: {\n    email_id: email.email_id,\n    subject: email.subject,\n    body: email.body,\n    ground_truth: email.ground_truth\n  }\n}));"
+      },
+      "id": "3",
+      "name": "Parse JSON",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        650,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "combineBySql",
+        "query": "-- TODO: Add your OpenAI classification node here\n-- After classification, you can connect it to PostgreSQL\n\n-- Example structure:\n-- 1. Add OpenAI node\n-- 2. Transform data with Set or Code node\n-- 3. Save to PostgreSQL (classified_emails table)\n-- 4. Calculate validation metrics\n-- 5. Save metrics to validation_results table"
+      },
+      "id": "4",
+      "name": "Note: Next Steps",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        850,
+        200
+      ]
+    }
+  ],
+  "connections": {
+    "Manual Trigger": {
+      "main": [
+        [
+          {
+            "node": "Read Email Data",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read Email Data": {
+      "main": [
+        [
+          {
+            "node": "Parse JSON",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "pinData": {},
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "staticData": null,
+  "tags": [],
+  "triggerCount": 0,
+  "updatedAt": "2026-01-18T12:00:00.000Z",
+  "versionId": "1"
+}

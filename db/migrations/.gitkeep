@@ -1,0 +1,5 @@
+# Migrations Ordner
+
+Hier kannst du optionale SQL-Migrations-Dateien ablegen, falls du das Schema erweitern möchtest.
+
+Beispiel: `001_add_custom_field.sql`
